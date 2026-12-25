@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "Cloud-synced wellness profile and active plan for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name (1-80 chars)." },
+        "age": { "type": "integer", "description": "User age (13-120)." },
+        "corporatePlan": { "type": "string", "enum": ["STARTER", "PROFESSIONAL", "ENTERPRISE"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "age", "corporatePlan", "createdAt", "updatedAt"]
+    },
+    "DailyLogDoc": {
+      "title": "DailyLogDoc",
+      "description": "Daily wellness check-in metrics and biometrics for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "description": "YYYY-MM-DD log key." },
+        "sleepHours": { "type": "number" },
+        "sleepQuality": { "type": "integer" },
+        "mood": { "type": "string", "enum": ["Happy", "Neutral", "Sad"] },
+        "stressLevel": { "type": "integer" },
+        "energyLevel": { "type": "integer" },
+        "nutritionQuality": { "type": "integer" },
+        "physicalActivityMinutes": { "type": "integer" },
+        "socialInteractions": { "type": "integer" },
+        "mindfulMinutes": { "type": "integer" },
+        "environmentSatisfaction": { "type": "integer" },
+        "notes": { "type": "string" },
+        "restingHeartRate": { "type": "integer" },
+        "heartRateVariability": { "type": "integer" },
+        "bloodOxygen": { "type": "integer" },
+        "steps": { "type": "integer" },
+        "activeCalories": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "date", "sleepHours", "sleepQuality", "mood", "stressLevel", "energyLevel", "nutritionQuality", "physicalActivityMinutes", "socialInteractions", "mindfulMinutes", "environmentSatisfaction", "notes", "createdAt", "updatedAt"]
+    },
+    "GoalDoc": {
+      "title": "GoalDoc",
+      "description": "User-authored wellness goal synced to the cloud.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "description": { "type": "string" },
+        "pillar": { "type": "string", "enum": ["Mind", "Body", "Emotion", "Environment", "Social"] },
+        "target": { "type": "integer" },
+        "unit": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["Daily", "Weekly"] },
+        "progress": { "type": "integer" },
+        "lastUpdated": { "type": "string" },
+        "streak": { "type": "integer" },
+        "streakLastAchieved": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "description", "pillar", "target", "unit", "frequency", "progress", "lastUpdated", "streak", "createdAt", "updatedAt"]
+    },
+    "FoodLogDoc": {
+      "title": "FoodLogDoc",
+      "description": "Logged meal or snack item synced to the cloud.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["Breakfast", "Lunch", "Dinner", "Snacks"] },
+        "name": { "type": "string" },
+        "calories": { "type": "integer" },
+        "protein": { "type": "integer" },
+        "carbs": { "type": "integer" },
+        "fat": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "category", "name", "calories", "protein", "carbs", "fat", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Owner-only synced wellness profile and corporate plan tier."
+    },
+    "/users/{userId}/dailyLogs/{logDate}": {
+      "schema": { "$ref": "#/entities/DailyLogDoc" },
+      "description": "Owner-only daily check-in logs and wearable biometric snapshots."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/GoalDoc" },
+      "description": "Owner-only personal wellness goals and daily streaks."
+    },
+    "/users/{userId}/foodLogs/{foodId}": {
+      "schema": { "$ref": "#/entities/FoodLogDoc" },
+      "description": "Owner-only logged food items and macronutrients."
+    }
+  }
+}

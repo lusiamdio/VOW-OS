@@ -1,0 +1,6 @@
+{
+  "name": "VOW OS",
+  "description": "AI-powered holistic wellness platform with a Dynamic Wellness Index (0–1000) across five pillars, personal and corporate dashboards, and a Wear OS smartwatch companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
